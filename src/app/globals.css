@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-primary: #a3cef1;
+  --color-background: #e7ecef;
+  --color-blue: #6096ba;
+  --color-ink: #274c77;
+  --color-muted: #60778c;
+  --color-surface: #ffffff;
+  --color-border: #d4e0e7;
+  --color-green: #28a745;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-khmer), sans-serif;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@theme {
+  --breakpoint-phone: 35rem; /* 560px */
+  --breakpoint-tablet: 56.25rem; /* 900px */
+
+  --color-tab-track: #6096ba38;
+  --color-focus-ring: #274c7770;
+  --color-focus-glow: #6096ba22;
+  --color-score: #d8444e;
+  --color-score-max: #557591;
+  --color-input-border: #d9e5ed;
+  --color-placeholder: #9aabb8;
+  --color-image-fallback: #c3dcee;
+  --color-progress-track: #7ca9c966;
+  --color-error: #a53b42;
+  --color-footer: #131317;
+  --color-overlay: #151d27a8;
+  --color-result-border: #d7e2e9;
+  --color-total-panel: #d3e5f4;
+  --color-danger: #d94e53;
+  --color-danger-hover: #c63b42;
+
+  --shadow-header: 0 3px 14px #274c7710;
+  --shadow-card: 0 5px 14px #274c7714;
+  --shadow-dialog: 0 24px 70px #0c1a2a55;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+}
