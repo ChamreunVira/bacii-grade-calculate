@@ -1,15 +1,26 @@
+type Grade = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
+
 type SubjectResult = {
   name: string;
   score: string;
   max: number;
-  grade: string;
+  grade: Grade;
 };
 
 type ResultDialogProps = {
   results: SubjectResult[];
   total: number;
-  totalGrade: string;
+  totalGrade: Grade;
   onClose: () => void;
+};
+
+const gradeStyles: Record<Grade, string> = {
+  A: 'bg-red-100 text-red-700 ring-red-200',
+  B: 'bg-blue-100 text-blue-700 ring-blue-200',
+  C: 'bg-red-950 text-white ring-red-950',
+  D: 'bg-green-800 text-white ring-green-800',
+  E: 'bg-amber-100 text-amber-800 ring-amber-200',
+  F: 'bg-gray-200 text-gray-700 ring-gray-300',
 };
 
 export default function ResultDialog({ results, total, totalGrade, onClose }: ResultDialogProps) {
@@ -30,7 +41,12 @@ export default function ResultDialog({ results, total, totalGrade, onClose }: Re
           <h2 id="result-title" className="text-base font-semibold">
             លទ្ធផលពិន្ទុរបស់អ្នក
           </h2>
-          <p className="mt-3 font-mono text-6xl font-bold">{totalGrade}</p>
+          <p
+            className={`mx-auto mt-3 grid size-20 place-items-center rounded-2xl font-mono text-5xl font-bold ring-1 ${gradeStyles[totalGrade]}`}
+            aria-label={`និទ្ទេសសរុប ${totalGrade}`}
+          >
+            {totalGrade}
+          </p>
           <p className="mt-2 text-sm text-muted">
             ពិន្ទុសរុប <span className="font-mono font-semibold text-ink">{total}</span>
           </p>
@@ -44,7 +60,10 @@ export default function ResultDialog({ results, total, totalGrade, onClose }: Re
                 {result.score}
                 <span className="text-muted">/{result.max}</span>
               </span>
-              <span className={`w-5 text-right font-mono font-bold ${result.grade === 'F' ? 'text-danger' : ''}`}>
+              <span
+                className={`grid size-8 shrink-0 place-items-center rounded-lg font-mono font-bold ring-1 ${gradeStyles[result.grade]}`}
+                aria-label={`និទ្ទេស ${result.grade}`}
+              >
                 {result.grade}
               </span>
             </li>

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { JetBrains_Mono, Koh_Santepheap } from 'next/font/google';
+import { JetBrains_Mono, Noto_Sans_Khmer } from 'next/font/google';
 import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
-const khmerFont = Koh_Santepheap({
+const khmerFont = Noto_Sans_Khmer({
   subsets: ['khmer', 'latin'],
-  weight: ['300', '400', '700', '900'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
   display: 'swap',
   variable: '--font-khmer',
 });

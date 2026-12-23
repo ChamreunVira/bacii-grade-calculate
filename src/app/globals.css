@@ -24,7 +24,9 @@
   body {
     min-height: 100vh;
     margin: 0;
-    background: var(--color-background);
+    background-color: var(--color-background);
+    background-image: radial-gradient(circle, rgb(39 76 119 / 16%) 1px, transparent 1px);
+    background-size: 18px 18px;
     color: var(--color-ink);
     font-family: var(--font-khmer), sans-serif;
   }

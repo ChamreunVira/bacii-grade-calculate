@@ -1,13 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import ResultDialog from './ResultDialog';
+import SubjectScoreCard, { type Subject } from './SubjectScoreCard';
 
 type Track = 'science' | 'social';
-type Subject = { name: string; image: string; max: number; deduction?: number };
-
+type Grade = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 const subjectSets: Record<Track, Subject[]> = {
   science: [
     { name: 'អក្សរសាស្ត្រខ្មែរ', image: '/subjects/khmer-literature.jpg', max: 75 },
@@ -34,7 +33,14 @@ const trackLinks: { track: Track; href: string; label: string }[] = [
   { track: 'social', href: '/social', label: 'សង្គម' },
 ];
 
-const gradeForSubject = (score: number, index: number) => {
+const trackDescriptions: Record<Track, string> = {
+  science:
+    'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា គីមីវិទ្យា រូបវិទ្យា ជីវវិទ្យា ប្រវត្តិវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប។',
+  social:
+    'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា សីលធម៌ ពលរដ្ឋ ប្រវត្តិវិទ្យា ភូមិវិទ្យា ផែនដីវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប។',
+};
+
+const gradeForSubject = (score: number, index: number): Grade => {
   if ([0, 2, 3, 4].includes(index)) {
     if (score >= 67) return 'A';
     if (score >= 60) return 'B';
@@ -57,7 +63,7 @@ const gradeForSubject = (score: number, index: number) => {
   return 'F';
 };
 
-const gradeForTotal = (score: number) => {
+const gradeForTotal = (score: number): Grade => {
   if (score >= 427) return 'A';
   if (score >= 380) return 'B';
   if (score >= 332) return 'C';
@@ -114,7 +120,13 @@ export default function ScoreCalculator({ track }: { track: Track }) {
           className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-3 sm:gap-5"
           aria-label="ម៉ឺនុយសំខាន់"
         >
-          <h1 className="m-0 truncate text-lg font-bold tracking-tight sm:text-2xl lg:text-3xl">គណនាពិន្ទុបាក់ឌុប</h1>
+          <Link
+            href="/"
+            aria-label="BACII · គណនាពិន្ទុបាក់ឌុប"
+            className="shrink-0 text-xl font-black tracking-tight text-ink sm:text-2xl lg:text-3xl"
+          >
+            BACII
+          </Link>
           <div className="flex shrink-0 items-center gap-1 rounded-xl bg-tab-track p-1">
             {trackLinks.map((link) => (
               <Link
@@ -134,64 +146,37 @@ export default function ScoreCalculator({ track }: { track: Track }) {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-7 pb-10 sm:px-6 sm:pt-12 lg:px-10">
         <section className="mb-6 text-center sm:mb-8">
-          <h2 className="m-0 text-2xl font-bold leading-snug tracking-tight sm:text-4xl">គណនាពិន្ទុប្រឡង</h2>
+          <h1 className="m-0 text-2xl font-bold leading-snug tracking-tight sm:text-4xl">
+            គណនាពិន្ទុបាក់ឌុប
+            <span className="mt-1 block text-lg text-ink sm:text-2xl">
+              {track === 'science' ? 'ផ្នែកវិទ្យាសាស្ត្រ' : 'ផ្នែកសង្គម'}
+            </span>
+          </h1>
           <p className="mt-2 text-xs text-muted sm:text-sm">បញ្ចូលពិន្ទុតាមមុខវិជ្ជា រួចចុចគណនា</p>
+          <Link
+            className="mt-2 inline-block text-xs font-semibold text-ink underline decoration-blue underline-offset-4 sm:text-sm"
+            href="/guide"
+          >
+            មើលមគ្គុទ្ទេសក៍គណនាពិន្ទុបាក់ឌុប
+          </Link>
         </section>
 
         <section
-          className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+          className="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
           aria-label="មុខវិជ្ជា និងពិន្ទុ"
         >
           {subjects.map((subject, index) => {
             const score = Number(scores[index] || 0);
             const percentage = Math.min(100, (score / subject.max) * 100);
             return (
-              <article
-                className="flex min-h-34 w-full overflow-hidden rounded-lg border border-border bg-primary shadow-card sm:min-h-36"
+              <SubjectScoreCard
                 key={`${subject.name}-${index}`}
-              >
-                <div className="relative w-24 shrink-0 overflow-hidden bg-image-fallback sm:w-28">
-                  <Image
-                    className="block h-full w-full object-cover"
-                    src={subject.image}
-                    alt={`រូបភាពមុខវិជ្ជា ${subject.name}`}
-                    width={160}
-                    height={160}
-                    sizes="(max-width: 640px) 96px, 112px"
-                  />
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 p-3.5 sm:p-4">
-                  <div className="flex flex-col gap-2">
-                    <h3 className="m-0 line-clamp-2 text-sm font-bold leading-snug sm:text-base">{subject.name}</h3>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-progress-track" aria-hidden="true">
-                      <span
-                        className="block h-full rounded-full bg-green transition-[width] duration-200"
-                        style={{ width: `${percentage}%` }}
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="sr-only" htmlFor={`score-${index}`}>
-                      {`ពិន្ទុ ${subject.name} អតិបរមា ${subject.max}`}
-                    </label>
-                    <div className="flex items-center gap-2">
-                      <input
-                        id={`score-${index}`}
-                        className="h-10 w-full min-w-0 rounded-md border border-input-border bg-surface px-2.5 font-mono text-base text-score outline-hidden transition-[border-color,box-shadow] duration-150 placeholder:text-placeholder focus:border-blue focus:shadow-[0_0_0_3px_var(--color-focus-glow)] sm:h-11 sm:text-lg"
-                        type="number"
-                        inputMode="numeric"
-                        min="0"
-                        max={subject.max}
-                        step="1"
-                        value={scores[index]}
-                        onChange={(event) => updateScore(index, event.target.value)}
-                        placeholder="0"
-                      />
-                      <span className="shrink-0 font-mono text-xs text-score-max">/ {subject.max}</span>
-                    </div>
-                  </div>
-                </div>
-              </article>
+                subject={subject}
+                index={index}
+                score={scores[index]}
+                percentage={percentage}
+                onScoreChange={updateScore}
+              />
             );
           })}
         </section>
@@ -204,15 +189,25 @@ export default function ScoreCalculator({ track }: { track: Track }) {
           >
             គណនា
           </button>
+          {error && (
+            <p className="mt-3 text-center text-xs font-medium text-error sm:text-sm" role="alert">
+              សូមបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា មុនពេលគណនា
+            </p>
+          )}
         </div>
 
         <p className="mt-3 text-center text-xs text-muted">ពិន្ទុភាសាបរទេសត្រូវដក ២៥ មុនបូកសរុប។</p>
 
-        {error && (
-          <p className="mt-3 text-center text-xs font-medium text-error sm:text-sm" role="alert">
-            សូមបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា មុនពេលគណនា
+        <section className="mx-auto mt-10 max-w-3xl border-t border-border pt-6" aria-labelledby="calculator-guide">
+          <h2 id="calculator-guide" className="m-0 text-lg font-bold sm:text-xl">
+            របៀបគណនាពិន្ទុបាក់ឌុបផ្នែក{track === 'science' ? 'វិទ្យាសាស្ត្រ' : 'សង្គម'}
+          </h2>
+          <p className="mt-2 text-sm leading-7 text-muted">{trackDescriptions[track]}</p>
+          <p className="mt-2 text-sm leading-7 text-muted">
+            បន្ទាប់ពីបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា ចុច «គណនា» ដើម្បីមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មាន។
+            លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជួយពិនិត្យពិន្ទុ មិនមែនជាលទ្ធផលប្រឡងផ្លូវការទេ។
           </p>
-        )}
+        </section>
       </main>
 
       <footer className="mt-auto grid min-h-16 place-items-center bg-footer p-4 text-center font-mono text-xs text-surface">
