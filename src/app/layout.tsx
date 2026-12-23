@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   applicationName: 'BACII',
   creator: 'BACII',
   verification: {
-    google: 'Mrt7hiZsEQyox5qFmbnVXfzWqSF0ZNXnyqYPMTJq1mo',
+    google: 'ScU0nfRE9U2QDW49NyY0z2uociYwXORO-dzeOfrbetc',
   },
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
