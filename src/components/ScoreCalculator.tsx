@@ -7,6 +7,7 @@ import SubjectScoreCard, { type Subject } from './SubjectScoreCard';
 import SiteFooter from './SiteFooter';
 import { Grade, Track } from '../../types';
 import SiteHeader from './SiteHeader';
+import SectionHeading from './SectionHeading';
 
 const subjectSets: Record<Track, Subject[]> = {
   science: [
@@ -115,12 +116,7 @@ export default function ScoreCalculator({ track }: { track: Track }) {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-7 pb-10 sm:px-6 sm:pt-12 lg:px-10">
         <section className="mb-6 text-center sm:mb-8">
-          <h1 className="m-0 text-2xl font-bold leading-snug tracking-tight sm:text-4xl">
-            គណនាពិន្ទុបាក់ឌុប
-            <span className="mt-1 block text-lg text-ink sm:text-2xl">
-              {track === 'science' ? 'ផ្នែកវិទ្យាសាស្ត្រ' : 'ផ្នែកសង្គម'}
-            </span>
-          </h1>
+          <SectionHeading track={track}>គណនាពិន្ទុបាក់ឌុប</SectionHeading>
           <p className="mt-2 text-xs text-muted sm:text-sm">បញ្ចូលពិន្ទុតាមមុខវិជ្ជា រួចចុចគណនា</p>
           <Link
             className="mt-2 inline-block text-xs font-semibold text-ink underline decoration-blue underline-offset-4 sm:text-sm"
