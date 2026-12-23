@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import ResultDialog from './ResultDialog';
 import SubjectScoreCard, { type Subject } from './SubjectScoreCard';
+import SiteFooter from './SiteFooter';
+import { Grade, Track } from '../../types';
 
-type Track = 'science' | 'social';
-type Grade = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 const subjectSets: Record<Track, Subject[]> = {
   science: [
     { name: 'អក្សរសាស្ត្រខ្មែរ', image: '/subjects/khmer-literature.jpg', max: 75 },
@@ -27,11 +27,6 @@ const subjectSets: Record<Track, Subject[]> = {
     { name: 'ភាសាបរទេស', image: '/subjects/foreign-language.jpg', max: 50, deduction: 25 },
   ],
 };
-
-const trackLinks: { track: Track; href: string; label: string }[] = [
-  { track: 'science', href: '/', label: 'វិទ្យាសាស្ត្រ' },
-  { track: 'social', href: '/social', label: 'សង្គម' },
-];
 
 const trackDescriptions: Record<Track, string> = {
   science:
@@ -115,34 +110,7 @@ export default function ScoreCalculator({ track }: { track: Track }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 h-16 bg-primary px-4 shadow-header sm:h-20 sm:px-8 lg:px-14">
-        <nav
-          className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-3 sm:gap-5"
-          aria-label="ម៉ឺនុយសំខាន់"
-        >
-          <Link
-            href="/"
-            aria-label="BACII · គណនាពិន្ទុបាក់ឌុប"
-            className="shrink-0 text-xl font-black tracking-tight text-ink sm:text-2xl lg:text-3xl"
-          >
-            BACII
-          </Link>
-          <div className="flex shrink-0 items-center gap-1 rounded-xl bg-tab-track p-1">
-            {trackLinks.map((link) => (
-              <Link
-                key={link.track}
-                href={link.href}
-                className={`focus-ring min-w-20 rounded-lg px-2.5 py-1.5 text-center text-xs font-semibold transition-colors duration-200 hover:bg-white/45 sm:min-w-28 sm:px-3.5 sm:py-2 sm:text-sm ${
-                  track === link.track ? 'bg-surface text-ink shadow-xs' : ''
-                }`}
-                aria-current={track === link.track ? 'page' : undefined}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      </header>
+      
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-7 pb-10 sm:px-6 sm:pt-12 lg:px-10">
         <section className="mb-6 text-center sm:mb-8">
@@ -189,6 +157,9 @@ export default function ScoreCalculator({ track }: { track: Track }) {
           >
             គណនា
           </button>
+        </div>
+
+        <div>
           {error && (
             <p className="mt-3 text-center text-xs font-medium text-error sm:text-sm" role="alert">
               សូមបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា មុនពេលគណនា
@@ -210,9 +181,7 @@ export default function ScoreCalculator({ track }: { track: Track }) {
         </section>
       </main>
 
-      <footer className="mt-auto grid min-h-16 place-items-center bg-footer p-4 text-center font-mono text-xs text-surface">
-        © 2026 Chamreun Vira. All Rights Reserved
-      </footer>
+      <SiteFooter />
 
       {showResult && (
         <ResultDialog
