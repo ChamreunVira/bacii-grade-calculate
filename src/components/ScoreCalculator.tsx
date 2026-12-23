@@ -6,6 +6,7 @@ import ResultDialog from './ResultDialog';
 import SubjectScoreCard, { type Subject } from './SubjectScoreCard';
 import SiteFooter from './SiteFooter';
 import { Grade, Track } from '../../types';
+import SiteHeader from './SiteHeader';
 
 const subjectSets: Record<Track, Subject[]> = {
   science: [
@@ -110,7 +111,7 @@ export default function ScoreCalculator({ track }: { track: Track }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      
+      <SiteHeader track={track} />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-7 pb-10 sm:px-6 sm:pt-12 lg:px-10">
         <section className="mb-6 text-center sm:mb-8">
