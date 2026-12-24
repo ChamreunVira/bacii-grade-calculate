@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Noto_Sans_Khmer } from 'next/font/google';
 import { siteUrl } from '@/lib/siteUrl';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import './globals.css';
 
 const khmerFont = Noto_Sans_Khmer({
@@ -96,7 +97,7 @@ export default function RootLayout({
           }}
         />
 
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

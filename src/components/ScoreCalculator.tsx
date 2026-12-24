@@ -9,6 +9,7 @@ import { Grade, Track } from '../../types';
 import SiteHeader from './SiteHeader';
 import SectionHeading from './SectionHeading';
 import Container from './Container';
+import { useLanguage } from './LanguageProvider';
 
 const subjectSets: Record<Track, Subject[]> = {
   science: [
@@ -36,6 +37,19 @@ const trackDescriptions: Record<Track, string> = {
     'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា គីមីវិទ្យា រូបវិទ្យា ជីវវិទ្យា ប្រវត្តិវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប',
   social:
     'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា សីលធម៌ ពលរដ្ឋ ប្រវត្តិវិទ្យា ភូមិវិទ្យា ផែនដីវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប',
+};
+
+const englishSubjects: Record<Track, string[]> = {
+  science: ['Khmer Literature', 'Mathematics', 'Chemistry', 'Physics', 'Biology', 'History', 'Foreign Language'],
+  social: [
+    'Khmer Literature',
+    'Mathematics',
+    'Ethics and Civics',
+    'History',
+    'Geography',
+    'Earth Science',
+    'Foreign Language',
+  ],
 };
 
 const gradeForSubject = (score: number, index: number): Grade => {
@@ -71,7 +85,9 @@ const gradeForTotal = (score: number): Grade => {
 };
 
 export default function ScoreCalculator({ track }: { track: Track }) {
+  const { language } = useLanguage();
   const subjects = subjectSets[track];
+  const maximumTotal = subjects.reduce((sum, subject) => sum + subject.max - (subject.deduction || 0), 0);
   const [scores, setScores] = useState<string[]>(() => Array(subjects.length).fill(''));
   const [showResult, setShowResult] = useState(false);
   const [error, setError] = useState(false);
@@ -84,6 +100,44 @@ export default function ScoreCalculator({ track }: { track: Track }) {
       }, 0),
     [scores, subjects],
   );
+
+  const copy =
+    language === 'en'
+      ? {
+          title: 'BACII Score Calculator',
+          instruction: 'Enter each subject score, then calculate your result.',
+          guideLink: 'Read the scoring guide',
+          sectionLabel: 'Subjects and scores',
+          calculate: 'Calculate result',
+          reset: 'Clear scores',
+          progress: 'subjects entered',
+          currentTotal: 'Current total',
+          missing: 'Enter a score for every subject before calculating.',
+          deduction: '25 points are deducted from the foreign language score before totaling.',
+          guideTitle: `How to calculate ${track === 'science' ? 'science' : 'social studies'} BACII scores`,
+          explanation:
+            track === 'science'
+              ? 'Enter your Khmer Literature, Mathematics, Chemistry, Physics, Biology, History, and Foreign Language scores. The foreign language score is reduced by 25 points before the total is calculated.'
+              : 'Enter your Khmer Literature, Mathematics, Ethics and Civics, History, Geography, Earth Science, and Foreign Language scores. The foreign language score is reduced by 25 points before the total is calculated.',
+          guideBody:
+            'After entering all subject scores, select “Calculate result” to see your estimated total and grade. This estimate is for checking your scores and is not an official examination result.',
+        }
+      : {
+          title: 'គណនាពិន្ទុបាក់ឌុប',
+          instruction: 'បញ្ចូលពិន្ទុតាមមុខវិជ្ជា រួចចុចគណនា',
+          guideLink: 'មើលរបៀបគណនាពិន្ទុបាក់ឌុប',
+          sectionLabel: 'មុខវិជ្ជា និងពិន្ទុ',
+          calculate: 'គណនា',
+          reset: 'សម្អាតពិន្ទុ',
+          progress: 'មុខវិជ្ជាបានបញ្ចូល',
+          currentTotal: 'ពិន្ទុសរុបបច្ចុប្បន្ន',
+          missing: 'សូមបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា មុនពេលគណនា',
+          deduction: 'ពិន្ទុភាសាបរទេសត្រូវដក ២៥ មុនបូកសរុប',
+          guideTitle: `របៀបគណនាពិន្ទុបាក់ឌុបផ្នែក${track === 'science' ? 'វិទ្យាសាស្ត្រ' : 'សង្គម'}`,
+          explanation: trackDescriptions[track],
+          guideBody:
+            'បន្ទាប់ពីបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា ចុច «គណនា» ដើម្បីមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មាន។ លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជួយពិនិត្យពិន្ទុ មិនមែនជាលទ្ធផលប្រឡងផ្លូវការទេ។',
+        };
 
   useEffect(() => {
     if (!showResult) return;
@@ -116,66 +170,105 @@ export default function ScoreCalculator({ track }: { track: Track }) {
       <SiteHeader track={track} />
 
       <Container>
-        <section className="mb-6 text-center sm:mb-8">
-          <SectionHeading track={track}>គណនាពិន្ទុបាក់ឌុប</SectionHeading>
-          <p className="mt-2 text-sm text-muted sm:text-sm">បញ្ចូលពិន្ទុតាមមុខវិជ្ជា រួចចុចគណនា</p>
-          <Link
-            className="mt-2 inline-block text-sm font-semibold text-ink underline decoration-blue underline-offset-4 sm:text-sm"
-            href="/guide"
-          >
-            មើលមគ្គុទ្ទេសក៍គណនាពិន្ទុបាក់ឌុប
-          </Link>
-        </section>
+        <div className="calculator-glass mx-auto mb-8 w-full max-w-6xl rounded-[1.75rem] p-4 sm:mb-10 sm:rounded-4xl sm:p-8 lg:p-10">
+          <section className="mb-6 text-center sm:mb-8">
+            <SectionHeading track={track}>{copy.title}</SectionHeading>
+            <p className="mx-auto mt-2 max-w-prose text-sm leading-relaxed text-muted sm:text-sm">{copy.instruction}</p>
+            <Link
+              className="mt-2 inline-block text-sm font-semibold text-ink underline decoration-blue underline-offset-4 sm:text-sm"
+              href="/guide"
+            >
+              {copy.guideLink}
+            </Link>
+          </section>
 
-        <section
-          className="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
-          aria-label="មុខវិជ្ជា និងពិន្ទុ"
-        >
-          {subjects.map((subject, index) => {
-            const score = Number(scores[index] || 0);
-            const percentage = Math.min(100, (score / subject.max) * 100);
-            return (
-              <SubjectScoreCard
-                key={`${subject.name}-${index}`}
-                subject={subject}
-                index={index}
-                score={scores[index]}
-                percentage={percentage}
-                onScoreChange={updateScore}
-              />
-            );
-          })}
-        </section>
-
-        <div className="mt-7 flex justify-center sm:mt-8">
-          <button
-            type="button"
-            className="focus-ring min-h-11 min-w-40 cursor-pointer rounded-xl border-2 border-blue bg-transparent px-6 text-base font-bold text-ink transition-colors duration-200 hover:bg-blue hover:text-surface"
-            onClick={calculate}
+          <section
+            className="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+            aria-label={copy.sectionLabel}
           >
-            គណនា
-          </button>
+            {subjects.map((subject, index) => {
+              const score = Number(scores[index] || 0);
+              const percentage = Math.min(100, (score / subject.max) * 100);
+              return (
+                <SubjectScoreCard
+                  key={`${subject.name}-${index}`}
+                  subject={language === 'en' ? { ...subject, name: englishSubjects[track][index] } : subject}
+                  index={index}
+                  score={scores[index]}
+                  percentage={percentage}
+                  language={language}
+                  onScoreChange={updateScore}
+                />
+              );
+            })}
+          </section>
+
+          <section
+            className="mx-auto mt-6 flex max-w-4xl flex-col gap-3 border-y border-border py-4 sm:flex-row sm:items-center sm:justify-between"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div>
+              <p className="text-xs font-medium text-muted">{copy.currentTotal}</p>
+              <p className="mt-0.5 font-mono text-2xl font-semibold tabular-nums text-ink">
+                {total}
+                <span className="ml-1.5 text-sm font-normal text-muted">/ {maximumTotal}</span>
+              </p>
+            </div>
+            <div className="flex items-center gap-3 sm:min-w-56 sm:justify-end">
+              <div
+                className="h-1.5 min-w-24 flex-1 overflow-hidden rounded-full bg-progress-track sm:max-w-32"
+                aria-hidden="true"
+              >
+                <span
+                  className="block h-full rounded-full bg-blue transition-[width] duration-200"
+                  style={{ width: `${Math.min(100, (total / maximumTotal) * 100)}%` }}
+                />
+              </div>
+              <p className="shrink-0 text-xs text-muted">
+                {scores.filter((score) => score !== '').length}/7 {copy.progress}
+              </p>
+            </div>
+          </section>
+
+          <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-6">
+            <button
+              type="button"
+              className="focus-ring min-h-11 min-w-40 cursor-pointer rounded-xl border-2 border-blue bg-transparent px-6 text-base font-bold text-ink transition-colors duration-200 hover:bg-blue hover:text-surface"
+              onClick={calculate}
+            >
+              {copy.calculate}
+            </button>
+            <button
+              type="button"
+              className="focus-ring min-h-11 cursor-pointer rounded-xl px-4 text-sm font-semibold text-muted underline decoration-border underline-offset-4 transition-colors hover:text-ink"
+              onClick={() => {
+                setScores(Array(subjects.length).fill(''));
+                setError(false);
+                setShowResult(false);
+              }}
+            >
+              {copy.reset}
+            </button>
+          </div>
+
+          <div>
+            {error && (
+              <p className="mt-3 text-center text-xs font-medium text-error sm:text-sm" role="alert">
+                {copy.missing}
+              </p>
+            )}
+          </div>
+
+          <p className="mt-3 text-center text-xs text-muted">{copy.deduction}</p>
         </div>
 
-        <div>
-          {error && (
-            <p className="mt-3 text-center text-xs font-medium text-error sm:text-sm" role="alert">
-              សូមបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា មុនពេលគណនា
-            </p>
-          )}
-        </div>
-
-        <p className="mt-3 text-center text-xs text-muted">ពិន្ទុភាសាបរទេសត្រូវដក ២៥ មុនបូកសរុប</p>
-
-        <section className="mx-auto mt-10 max-w-3xl border-t border-border pt-6" aria-labelledby="calculator-guide">
+        <section className="mx-auto mt-10 max-w-4xl border-t border-border pt-6" aria-labelledby="calculator-guide">
           <h2 id="calculator-guide" className="m-0 text-lg font-bold sm:text-xl">
-            របៀបគណនាពិន្ទុបាក់ឌុបផ្នែក{track === 'science' ? 'វិទ្យាសាស្ត្រ' : 'សង្គម'}
+            {copy.guideTitle}
           </h2>
-          <p className="mt-2 text-sm leading-7 text-muted">{trackDescriptions[track]}</p>
-          <p className="mt-2 text-sm leading-7 text-muted">
-            បន្ទាប់ពីបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា ចុច «គណនា» ដើម្បីមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មាន
-            លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជួយពិនិត្យពិន្ទុ មិនមែនជាលទ្ធផលប្រឡងផ្លូវការទេ
-          </p>
+          <p className="mt-2 max-w-prose text-sm leading-7 text-muted">{copy.explanation}</p>
+          <p className="mt-2 max-w-prose text-sm leading-7 text-muted">{copy.guideBody}</p>
         </section>
       </Container>
       <SiteFooter />
@@ -183,13 +276,14 @@ export default function ScoreCalculator({ track }: { track: Track }) {
       {showResult && (
         <ResultDialog
           results={subjects.map((subject, index) => ({
-            name: subject.name,
+            name: language === 'en' ? englishSubjects[track][index] : subject.name,
             score: scores[index],
             max: subject.max,
             grade: gradeForSubject(Number(scores[index]), index),
           }))}
           total={total}
           totalGrade={gradeForTotal(total)}
+          language={language}
           onClose={() => setShowResult(false)}
         />
       )}

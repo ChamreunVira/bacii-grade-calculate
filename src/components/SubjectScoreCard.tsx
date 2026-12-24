@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { Language } from './LanguageProvider';
 
 export type Subject = { name: string; image: string; max: number; deduction?: number };
 
@@ -7,17 +8,18 @@ type SubjectScoreCardProps = {
   index: number;
   score: string;
   percentage: number;
+  language: Language;
   onScoreChange: (index: number, rawValue: string) => void;
 };
 
-export default function SubjectScoreCard({ subject, index, score, percentage, onScoreChange }: SubjectScoreCardProps) {
+export default function SubjectScoreCard({ subject, index, score, percentage, language, onScoreChange }: SubjectScoreCardProps) {
   return (
     <article className="flex min-h-34 w-full overflow-hidden rounded-lg border border-border bg-primary shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-blue hover:shadow-lg focus-within:-translate-y-1 focus-within:border-blue focus-within:shadow-lg motion-reduce:transform-none motion-reduce:transition-none sm:min-h-36">
       <div className="relative w-24 shrink-0 overflow-hidden bg-image-fallback sm:w-28">
         <Image
           className="block h-full w-full object-cover"
           src={subject.image}
-          alt={`រូបភាពមុខវិជ្ជា ${subject.name}`}
+          alt={language === 'en' ? `${subject.name} subject` : `រូបភាពមុខវិជ្ជា ${subject.name}`}
           width={160}
           height={160}
           sizes="(max-width: 640px) 96px, 112px"
@@ -35,7 +37,7 @@ export default function SubjectScoreCard({ subject, index, score, percentage, on
         </div>
         <div>
           <label className="sr-only" htmlFor={`score-${index}`}>
-            {`ពិន្ទុ ${subject.name} អតិបរមា ${subject.max}`}
+            {language === 'en' ? `${subject.name} score, maximum ${subject.max}` : `ពិន្ទុ ${subject.name} អតិបរមា ${subject.max}`}
           </label>
           <div className="flex items-center gap-2">
             <input
