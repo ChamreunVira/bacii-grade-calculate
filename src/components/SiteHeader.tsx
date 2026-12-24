@@ -2,6 +2,8 @@ import Link from 'next/link';
 
 import React from 'react';
 import { Track } from '../../types';
+import Image from 'next/image';
+import brandingLogo from '../../public/brand-logo.svg';
 
 const trackLinks: { track: Track; href: string; label: string }[] = [
   { track: 'science', href: '/', label: 'វិទ្យាសាស្ត្រ' },
@@ -24,7 +26,13 @@ const SiteHeader: React.FC<SiteheaderProps> = ({ track }) => {
           aria-label="BACII · គណនាពិន្ទុបាក់ឌុប"
           className="shrink-0 text-xl font-black tracking-tight text-ink sm:text-2xl lg:text-3xl"
         >
-          BACII
+          <Image
+            src={brandingLogo}
+            alt="Bacii calculator branding logo"
+            width={40}
+            height={40}
+            className="object-cover"
+          />
         </Link>
         <div className="flex shrink-0 items-center gap-1 rounded-xl bg-tab-track p-1">
           {trackLinks.map((link) => (
