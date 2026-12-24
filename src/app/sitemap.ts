@@ -1,10 +1,16 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from '@/lib/site-url';
+import { siteUrl } from '@/lib/siteUrl';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: new URL('/', siteUrl).toString(), priority: 1 },
-    { url: new URL('/social', siteUrl).toString(), priority: 0.8 },
-    { url: new URL('/guide', siteUrl).toString(), priority: 0.7 },
+  const routes = [
+    { path: '/', priority: 1.0 },
+    { path: '/social', priority: 0.8 },
+    { path: '/guide', priority: 0.7 },
+    { path: '/estimate', priority: 0.8 },
   ];
+
+  return routes.map(({ path, priority }) => ({
+    url: new URL(path, siteUrl).toString(),
+    priority,
+  }));
 }

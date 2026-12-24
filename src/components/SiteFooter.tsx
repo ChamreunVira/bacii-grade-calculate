@@ -2,8 +2,12 @@ import React from 'react';
 
 const SiteFooter = () => {
   return (
-    <footer className="mt-auto grid min-h-16 place-items-center bg-footer p-4 text-center font-mono text-xs text-surface">
-      © 2026 Chamreun Vira. All Rights Reserved
+    <footer className="mt-auto min-h-16 bg-footer p-4 text-center font-mono text-sm text-surface">
+      © 2024{' '}
+      <a className="underline" href="https://chamreunvira.me" target="_blank">
+        Chamreun Vira
+      </a>
+      . All Rights Reserved
     </footer>
   );
 };

@@ -8,6 +8,7 @@ import SiteFooter from './SiteFooter';
 import { Grade, Track } from '../../types';
 import SiteHeader from './SiteHeader';
 import SectionHeading from './SectionHeading';
+import Container from './Container';
 
 const subjectSets: Record<Track, Subject[]> = {
   science: [
@@ -32,9 +33,9 @@ const subjectSets: Record<Track, Subject[]> = {
 
 const trackDescriptions: Record<Track, string> = {
   science:
-    'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា គីមីវិទ្យា រូបវិទ្យា ជីវវិទ្យា ប្រវត្តិវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប។',
+    'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា គីមីវិទ្យា រូបវិទ្យា ជីវវិទ្យា ប្រវត្តិវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប',
   social:
-    'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា សីលធម៌ ពលរដ្ឋ ប្រវត្តិវិទ្យា ភូមិវិទ្យា ផែនដីវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប។',
+    'បញ្ចូលពិន្ទុអក្សរសាស្ត្រខ្មែរ គណិតវិទ្យា សីលធម៌ ពលរដ្ឋ ប្រវត្តិវិទ្យា ភូមិវិទ្យា ផែនដីវិទ្យា និងភាសាបរទេស។ ពិន្ទុភាសាបរទេសត្រូវដក ២៥ ពិន្ទុមុនបូកសរុប',
 };
 
 const gradeForSubject = (score: number, index: number): Grade => {
@@ -114,12 +115,12 @@ export default function ScoreCalculator({ track }: { track: Track }) {
     <div className="flex min-h-screen flex-col">
       <SiteHeader track={track} />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-7 pb-10 sm:px-6 sm:pt-12 lg:px-10">
+      <Container>
         <section className="mb-6 text-center sm:mb-8">
           <SectionHeading track={track}>គណនាពិន្ទុបាក់ឌុប</SectionHeading>
-          <p className="mt-2 text-xs text-muted sm:text-sm">បញ្ចូលពិន្ទុតាមមុខវិជ្ជា រួចចុចគណនា</p>
+          <p className="mt-2 text-sm text-muted sm:text-sm">បញ្ចូលពិន្ទុតាមមុខវិជ្ជា រួចចុចគណនា</p>
           <Link
-            className="mt-2 inline-block text-xs font-semibold text-ink underline decoration-blue underline-offset-4 sm:text-sm"
+            className="mt-2 inline-block text-sm font-semibold text-ink underline decoration-blue underline-offset-4 sm:text-sm"
             href="/guide"
           >
             មើលមគ្គុទ្ទេសក៍គណនាពិន្ទុបាក់ឌុប
@@ -164,7 +165,7 @@ export default function ScoreCalculator({ track }: { track: Track }) {
           )}
         </div>
 
-        <p className="mt-3 text-center text-xs text-muted">ពិន្ទុភាសាបរទេសត្រូវដក ២៥ មុនបូកសរុប។</p>
+        <p className="mt-3 text-center text-xs text-muted">ពិន្ទុភាសាបរទេសត្រូវដក ២៥ មុនបូកសរុប</p>
 
         <section className="mx-auto mt-10 max-w-3xl border-t border-border pt-6" aria-labelledby="calculator-guide">
           <h2 id="calculator-guide" className="m-0 text-lg font-bold sm:text-xl">
@@ -172,12 +173,11 @@ export default function ScoreCalculator({ track }: { track: Track }) {
           </h2>
           <p className="mt-2 text-sm leading-7 text-muted">{trackDescriptions[track]}</p>
           <p className="mt-2 text-sm leading-7 text-muted">
-            បន្ទាប់ពីបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា ចុច «គណនា» ដើម្បីមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មាន។
-            លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជួយពិនិត្យពិន្ទុ មិនមែនជាលទ្ធផលប្រឡងផ្លូវការទេ។
+            បន្ទាប់ពីបញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជា ចុច «គណនា» ដើម្បីមើលពិន្ទុសរុប និងនិទ្ទេសប៉ាន់ស្មាន
+            លទ្ធផលនេះជាការប៉ាន់ស្មានសម្រាប់ជួយពិនិត្យពិន្ទុ មិនមែនជាលទ្ធផលប្រឡងផ្លូវការទេ
           </p>
         </section>
-      </main>
-
+      </Container>
       <SiteFooter />
 
       {showResult && (
